@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import java.util.Date;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -102,8 +103,8 @@ class IssueTest {
         studentRepository.save(student);
 
         Issue firstIssue = new Issue();
-        firstIssue.setIssueDate("2025-03-04");
-        firstIssue.setReturnDate("2025-03-10");
+        firstIssue.setIssueDate(new Date(System.currentTimeMillis()));
+        firstIssue.setReturnDate(new Date(System.currentTimeMillis() + 7 * 24 * 60 * 60 * 1000));
         firstIssue.setIssuestudent(student);
         firstIssue.setIssuebook(book);
         issueRepository.save(firstIssue);
@@ -143,8 +144,8 @@ class IssueTest {
         studentRepository.save(student);
 
         Issue firstIssue = new Issue();
-        firstIssue.setIssueDate("2025-03-04");
-        firstIssue.setReturnDate("2025-03-10");
+        firstIssue.setIssueDate(new Date(System.currentTimeMillis()));
+        firstIssue.setReturnDate(new Date(System.currentTimeMillis() + 7 * 24 * 60 * 60 * 1000));
         firstIssue.setIssuestudent(student);
         firstIssue.setIssuebook(book);
         issueRepository.save(firstIssue);
@@ -166,8 +167,8 @@ class IssueTest {
     @Test
     public void getBookWithoutAuthorAndStudentFromDatabaseAndAssignIssue_issueSaved(){
         Issue secondIssue = new Issue();
-        secondIssue.setIssueDate("2025-03-04");
-        secondIssue.setReturnDate("2025-03-10");
+        secondIssue.setIssueDate(new Date(System.currentTimeMillis()));
+        secondIssue.setReturnDate(new Date(System.currentTimeMillis() + 7 * 24 * 60 * 60 * 1000));
         student = new Student();
         student.setUsn("STUDENT");
         book = new Book();
@@ -186,8 +187,8 @@ class IssueTest {
     @Test
     public void getBookWithAuthorAndStudentFromDatabaseAndAssignIssue_issueSaved(){
         Issue secondIssue = new Issue();
-        secondIssue.setIssueDate("2025-03-04");
-        secondIssue.setReturnDate("2025-03-10");
+        secondIssue.setIssueDate(new Date(System.currentTimeMillis()));
+        secondIssue.setReturnDate(new Date(System.currentTimeMillis() + 7 * 24 * 60 * 60 * 1000));
         student = new Student();
         student.setUsn("STUDENT2");
         book = new Book();
