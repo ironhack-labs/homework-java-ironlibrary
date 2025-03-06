@@ -71,7 +71,11 @@ public class Menu {
                 break;
             case 1:
                 // ADD BOOK
-                function.addBook();
+                try{
+                    function.addBook();
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                }
                 break;
             case 2:
                 // SEARCH BOOK BY TITLE
@@ -91,7 +95,11 @@ public class Menu {
                 break;
             case 6:
                 // ISSUE BOOK TO STUDENT
-                function.issueBookToStudent();
+                try{
+                    function.issueBookToStudent();
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                }
                 break;
             case 7:
                 // LIST BOOKS BY USN

@@ -50,8 +50,14 @@ public class Function {
         System.out.print("Enter number of books: ");
         res = scanner.nextLine();
         book.setQuantity(Integer.parseInt(res));
-        author.setAuthorbook(book);
-        authorRepository.save(author);
+        Optional<Book> check = bookRepository.findById(book.getIsbn());
+        Optional<Author> checkAuthor = authorRepository.findByName(author.getName());
+        if(check.isEmpty() && checkAuthor.isEmpty()){
+            author.setAuthorbook(book);
+            authorRepository.save(author);
+        }else{
+            throw new IllegalArgumentException("Author or Book already exist.");
+        }
 
 //        System.out.print("Enter isbn : ");
 //        String isbn = scanner.nextLine();
@@ -197,20 +203,30 @@ public class Function {
         System.out.println("Enter student name: ");
         res6 = scanner.nextLine();
         student.setName(res6);
-        System.out.println("Enter isbn: ");
-        res6 = scanner.nextLine();
-        Optional<Book> book6 = bookRepository.findById(res6);
-        if(book6.isPresent()){// CASCADE EFFECT
-            studentRepository.save(student);
-            issue.setIssuestudent(student);
-            issue.setIssuebook(book6.get());
-            issue.setIssueDate("Now");
-            issue.setReturnDate("In one week");
-            issueRepository.save(issue);
-            System.out.println("Issue and student registered correctly.");
+        Optional<Student> studentCheck = studentRepository.findById(student.getUsn());
+        if(studentCheck.isEmpty()){
+            System.out.println("Enter isbn: ");
+            res6 = scanner.nextLine();
+            Optional<Book> book6 = bookRepository.findById(res6);
+            if(book6.isPresent()){// CASCADE EFFECT
+                if(book6.get().getIssue()==null){
+                    studentRepository.save(student);
+                    issue.setIssuestudent(student);
+                    issue.setIssuebook(book6.get());
+                    issue.setIssueDate("Now");
+                    issue.setReturnDate("In one week");
+                    issueRepository.save(issue);
+                    System.out.println("Issue and student registered correctly.");
+                }else{
+                    System.out.println("This book has already been issued.");
+                }
+            }else{
+                System.out.println("Could not find that book.");
+            }
         }else{
-            System.out.println("Could not find that book.");
+            System.out.println("The student all ready exists.");
         }
+
     }
 
     public void searchBooksByUsn(){
