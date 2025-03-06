@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
@@ -51,9 +52,8 @@ class BookRepositoryTest {
         Book book2 = new Book("987654321", "Inferno", "Thriller", 3, null, null);
         bookRepository.save(book1);
         bookRepository.save(book2);
-        Issue issue1 = new Issue(1,"2022-08-01", "2022-08-15", student, book1);
-
-        Issue issue2 = new Issue(2,"2022-09-01", "2022-09-15", student2, book2);
+        Issue issue1 = new Issue(1,new Date(System.currentTimeMillis()), new Date(System.currentTimeMillis()+ 7 * 24 * 60 * 60 * 1000), student, book1);
+        Issue issue2 = new Issue(2,new Date(System.currentTimeMillis()), new Date(System.currentTimeMillis()+ 7 * 24 * 60 * 60 * 1000), student2, book2);
         issueRepository.save(issue1);
         issueRepository.save(issue2);
 

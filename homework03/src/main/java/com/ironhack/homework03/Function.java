@@ -41,9 +41,18 @@ public class Function {
         System.out.print("Introduce Author Name: ");
         res = scanner.nextLine();
         author.setName(res);
-        System.out.print("Introduce Author Email: ");
-        res = scanner.nextLine();
-        author.setEmail(res);
+        do {
+            System.out.print("Introduce Author Email: ");
+            res = scanner.nextLine();
+
+            //This line is for proving that email format is correct
+            try {
+                author.setEmail(res);
+                break;
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
+        } while (true);
         System.out.print("Enter number of books: ");
         res = scanner.nextLine();
         book.setQuantity(Integer.parseInt(res));
@@ -53,45 +62,8 @@ public class Function {
             author.setAuthorbook(book);
             authorRepository.save(author);
         }else{
-            throw new IllegalArgumentException("Author or Book already exist.");
+            throw new IllegalArgumentException(Style.ERROR + "Author or Book already exist." + Style.RESET);
         }
-
-//        System.out.print("Enter isbn : ");
-//        String isbn = scanner.nextLine();
-//
-//        System.out.print("Enter title : ");
-//        String title = scanner.nextLine();
-//
-//        System.out.print("Enter category : ");
-//        String category = scanner.nextLine();
-//
-//        System.out.print("Enter Author name : ");
-//        String authorName = scanner.nextLine();
-//
-//        System.out.print("Enter Author mail : ");
-//        String authorMail = scanner.nextLine();
-//
-//        System.out.print("Enter number of books : ");
-//        int numBooks = scanner.nextInt();
-//
-//        Book book = new Book();
-//        book.setIsbn(isbn);
-//        book.setTitle(title);
-//        book.setCategory(category);
-//        book.setQuantity(numBooks);
-//
-//        Author author = new Author();
-//        author.setName(authorName);
-//        author.setEmail(authorMail);
-//
-//        book.setAuthor(author);
-//        author.setAuthorbook(book);
-//
-//        // Save author before assign to book
-//        authorRepository.save(author);
-//
-//        // Save book with the author
-//        bookRepository.save(book);
 
         System.out.println(Style.SUCCESS_BG+Style.BOLD+ "The book with isbn " +
                 "( " + Style.SUCCESS  + book.getIsbn() + Style.RESET+Style.SUCCESS_BG+Style.BOLD + " ) " +
@@ -196,15 +168,15 @@ public class Function {
     public void issueBookToStudent(){
         Issue issue = new Issue();
         Student student = new Student();
-        System.out.println("Enter usn: ");
+        System.out.print("Enter USN : ");
         String res6 = scanner.nextLine();
         student.setUsn(res6);
-        System.out.println("Enter student name: ");
+        System.out.print("Enter Student Name : ");
         res6 = scanner.nextLine();
         student.setName(res6);
         Optional<Student> studentCheck = studentRepository.findById(student.getUsn());
         if(studentCheck.isEmpty()){
-            System.out.println("Enter isbn: ");
+            System.out.print("Enter Book ISBN : ");
             res6 = scanner.nextLine();
             Optional<Book> book6 = bookRepository.findById(res6);
             if(book6.isPresent()){// CASCADE EFFECT
@@ -215,15 +187,16 @@ public class Function {
                     issue.setIssueDate(new Date(System.currentTimeMillis()));
                     issue.setReturnDate(new Date(System.currentTimeMillis() + 7 * 24 * 60 * 60 * 1000));
                     issueRepository.save(issue);
-                    System.out.println("Issue and student registered correctly.");
+//                    System.out.println(Style.SUCCESS_BG+Style.BOLD + " Issue and student registered " + Style.SUCCESS + "correctly" + Style.RESET+Style.SUCCESS_BG+Style.BOLD + ". " + Style.RESET);
+                    System.out.println(Style.SUCCESS_BG+Style.BOLD+Style.SUCCESS + " Book issued "+ Style.RESET+Style.BOLD + " Return date : " + Style.RESET+Style.STUDENT + issue.getReturnDate() + Style.RESET);
                 }else{
-                    System.out.println("This book has already been issued.");
+                    System.out.println(Style.HIGHLIGHT + "This book has already been issued." + Style.RESET);
                 }
             }else{
-                System.out.println("Could not find that book.");
+                System.out.println(Style.NOT_FOUND + "Could not find that book." + Style.RESET);
             }
         }else{
-            System.out.println("The student all ready exists.");
+            System.out.println(Style.HIGHLIGHT + "The student already exists." + Style.RESET);
         }
 
     }
