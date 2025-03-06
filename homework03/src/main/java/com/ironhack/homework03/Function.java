@@ -8,10 +8,7 @@ import com.ironhack.homework03.repository.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.Scanner;
+import java.util.*;
 
 @Component
 public class Function {
@@ -213,8 +210,8 @@ public class Function {
                     studentRepository.save(student);
                     issue.setIssuestudent(student);
                     issue.setIssuebook(book6.get());
-                    issue.setIssueDate("Now");
-                    issue.setReturnDate("In one week");
+                    issue.setIssueDate(new Date(System.currentTimeMillis()));
+                    issue.setReturnDate(new Date(System.currentTimeMillis() + 7 * 24 * 60 * 60 * 1000));
                     issueRepository.save(issue);
                     System.out.println("Issue and student registered correctly.");
                 }else{

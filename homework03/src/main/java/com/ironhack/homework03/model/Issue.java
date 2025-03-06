@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Date;
+
 @Entity
 @Data
 @NoArgsConstructor
@@ -13,8 +15,8 @@ public class Issue {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer issueId;
-    private String issueDate;
-    private String returnDate;
+    private Date issueDate;
+    private Date returnDate;
 
     @OneToOne
     @JoinColumn(name = "student_id", unique = true)
