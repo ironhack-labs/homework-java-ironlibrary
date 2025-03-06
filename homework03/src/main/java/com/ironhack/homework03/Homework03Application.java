@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Profile;
 
 import java.util.InputMismatchException;
 
-@Profile("!test")
+//@Profile("!test")
 @SpringBootApplication
 public class Homework03Application implements CommandLineRunner {
 

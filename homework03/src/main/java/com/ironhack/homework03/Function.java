@@ -126,21 +126,23 @@ public class Function {
     public void searchBookByCategory(){
         System.out.print("Please Introduce the Book's Category : ");
         String category = scanner.nextLine();
-        Optional<Book> book3 = bookRepository.findByCategory(category);
-        if(book3.isPresent()){
+        List<Book> book3 = bookRepository.findByCategory(category);
+        if(!book3.isEmpty()) {
 //            System.out.println("The following book matches the author : ");
 //            System.out.println(book3.get().getIsbn() + " - " + book3.get().getTitle() + " - " + book3.get().getCategory() + " - " + book3.get().getQuantity());
-            System.out.printf(Style.BOLD + "\n%-20s %-20s %-15s %-10s%n" + Style.RESET,
-                    "Book ISBN",
-                    "Book Title",
-                    "Category",
-                    "No of Books");
+            for (int i = 0; i < book3.size(); i++){
+                System.out.printf(Style.BOLD + "\n%-20s %-20s %-15s %-10s%n" + Style.RESET,
+                        "Book ISBN",
+                        "Book Title",
+                        "Category",
+                        "No of Books");
 
             System.out.printf(Style.STUDENT + "%-20s %-20s %-15s %-10d%n" + Style.RESET,
-                    book3.get().getIsbn(),
-                    book3.get().getTitle(),
-                    book3.get().getCategory(),
-                    book3.get().getQuantity());
+                    book3.get(i).getIsbn(),
+                    book3.get(i).getTitle(),
+                    book3.get(i).getCategory(),
+                    book3.get(i).getQuantity());
+        }
         }else{
             System.out.println(Style.NOT_FOUND + "No book found by category." + Style.RESET);
         }

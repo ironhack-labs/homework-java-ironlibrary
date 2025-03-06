@@ -17,7 +17,7 @@ import java.util.Optional;
 public interface BookRepository extends JpaRepository<Book, String> {
 
     public Optional<Book> findByTitle(String title);
-    public Optional<Book> findByCategory(String category);
+    public List<Book> findByCategory(String category);
 //    public Optional<Book> findByAuthor(String author);
 
     @Query(value = "SELECT b.title, s.name, i.return_date " +

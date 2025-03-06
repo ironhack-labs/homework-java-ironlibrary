@@ -17,6 +17,7 @@ import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+//@ActiveProfiles("test")
 @SpringBootTest
 class BookRepositoryTest {
 
