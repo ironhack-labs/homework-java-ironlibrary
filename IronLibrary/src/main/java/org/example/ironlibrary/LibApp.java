@@ -18,32 +18,38 @@ public class LibApp {
         Scanner sc = new Scanner(System.in);
 
         while (true) {
-            System.out.println("\n===== MENU =====");
-            System.out.println("1. Add a book");
-            System.out.println("2. Search by title");
-            System.out.println("3. Search by category");
-            System.out.println("4. Search by author");
-            System.out.println("5. List all books with author");
-            System.out.println("6. Issue book");
-            System.out.println("7. List books by usn");
-            System.out.println("8. Exit");
+            try {
+                System.out.println("\n1. Add book");
+                System.out.println("2 . Search by title");
+                System.out.println("3. Search by category");
+                System.out.println("4 . Search by author");
+                System.out.println("5. List all");
+                System.out.println("6 . Issue book");
+                System.out.println("7. List by usn");
+                System.out.println("8. Exit");
 
-            System.out.print("Enter choice: ");
-            int choice = sc.nextInt();
-            sc.nextLine();
+                System.out.print("Enter choice: ");
+                int choice = Integer.parseInt(sc.nextLine());
 
-            switch (choice) {
-                case 1 -> addBook(sc);
-                case 2 -> searchByTitle(sc);
-                case 3 -> searchByCategory(sc);
-                case 4 -> searchByAuthor(sc);
-                case 5 -> listAllBooks();
-                case 6 -> issueBook(sc);
-                case 7 -> listByUSN(sc);
-                case 8 -> System.exit(0);
-                default -> System.out.println("Wrong choice!");
+                switch (choice) {
+                    case 1 -> addBook(sc);
+                    case 2 -> searchByTitle(sc);
+                    case 3 -> searchByCategory(sc);
+                    case 4 -> searchByAuthor(sc);
+                    case 5 -> listAllBooks();
+                    case 6 -> issueBook(sc);
+                    case 7 -> listByUSN(sc);
+                    case 8 -> System.exit(0);
+                    default -> System.out.println("Invalid choice!");
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("⚠️ Please enter a valid number!");
+            } catch (Exception e) {
+                System.out.println("⚠️ Something went wrong: " + e.getMessage());
             }
         }
+
 
     }
 
@@ -65,6 +71,12 @@ public class LibApp {
 
         System.out.print("Enter quantity: ");
         int qty = sc.nextInt();
+        try {
+            qty = Integer.parseInt(sc.nextLine());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid number!");
+            return;
+        }
         sc.nextLine();
 
         Book book = new Book(isbn, title, category, qty);
